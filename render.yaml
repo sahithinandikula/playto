@@ -1,0 +1,29 @@
+databases:
+  - name: playtopay-db
+    plan: free
+    databaseName: playtopay_kyc
+    user: playtopay
+
+services:
+  - type: web
+    name: playtopay-api
+    plan: free
+    runtime: python
+    rootDir: backend
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn playtopay_kyc.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: playtopay-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11.4"

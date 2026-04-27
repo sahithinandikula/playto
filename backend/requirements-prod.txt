@@ -1,0 +1,9 @@
+django
+djangorestframework
+django-cors-headers
+pillow
+python-magic
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary
